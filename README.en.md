@@ -1,6 +1,6 @@
 <div align="center">
 
-# AgentHistorySkill
+# agent-history-skills
 
 **Zero-overhead, zero-runtime-dependency Agent Skill for cross-AI Coding Agent session search and seamless context handoff**
 
@@ -13,7 +13,7 @@
 
 <br />
 
-<img src="./assets/demo.gif" alt="AgentHistorySkill Cross-Agent Handoff Demo" width="100%" />
+<img src="./assets/demo.gif" alt="agent-history-skills Cross-Agent Handoff Demo" width="100%" />
 
 </div>
 
@@ -25,7 +25,7 @@ When switching between **Codex CLI**, **Claude Code**, **Cursor**, **Antigravity
 
 > **"Pick up where I left off in Codex on this project."**
 
-Instead of keeping 6 MCP tool schemas permanently loaded in every conversation, **AgentHistorySkill** bundles the entire local parsing and search engine into a **single zero-dependency script** (`skills/agent-history/scripts/agent-history.mjs`) paired with a lean, progressive-disclosure `SKILL.md`:
+Instead of keeping 6 MCP tool schemas permanently loaded in every conversation, **agent-history-skills** bundles the entire local parsing and search engine into a **single zero-dependency script** (`skills/agent-history/scripts/agent-history.mjs`) paired with a lean, progressive-disclosure `SKILL.md`:
 
 - **Minimal always-on context**: Only the skill metadata stays in context until you actually ask for handoff or history search.
 - **Zero `npm install` for end users**: Install the skill and run immediately on any machine with Node.js `>= 22.5.0` (built-in `node:sqlite`).
@@ -41,7 +41,7 @@ Instead of keeping 6 MCP tool schemas permanently loaded in every conversation, 
 ### Option 1: Install with `skills` CLI (Recommended)
 
 ```bash
-npx skills add luo0629/AgentHistorySkill
+npx skills add luo0629/agent-history-skills
 ```
 
 ### Option 2: Copy the Skill Folder Manually
@@ -58,14 +58,14 @@ Copy `skills/agent-history` into your agent's skills directory:
 Add this repository as a marketplace inside Claude Code and install the plugin:
 
 ```bash
-/plugin marketplace add luo0629/AgentHistorySkill
+/plugin marketplace add luo0629/agent-history-skills
 /plugin install agent-history@agent-history-marketplace
 ```
 
 Or load from a local clone:
 
 ```bash
-claude --plugin-dir /path/to/AgentHistorySkill
+claude --plugin-dir /path/to/agent-history-skills
 ```
 
 ---
@@ -100,7 +100,7 @@ npm test            # Run unit tests + end-to-end tests against the bundled scri
 
 ## Related Project
 
-- Prefer a standalone MCP Server (with `readOnlyHint` annotations and no shell requirement)? See [AgentHistoryMCP](https://github.com/luo0629/AgentHistoryMCP) (fully independent with isolated storage).
+- Prefer a standalone MCP Server (with `readOnlyHint` annotations and no shell requirement)? See [agent-history-mcp](https://github.com/luo0629/agent-history-mcp) (fully independent with isolated storage).
 
 ## License
 

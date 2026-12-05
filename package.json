@@ -1,12 +1,12 @@
 {
-  "name": "agent-history-skill",
+  "name": "agent-history-skills",
   "version": "0.1.0",
   "description": "Self-contained cross-AI Coding Agent session search and context handoff Skill (zero runtime dependencies, single-file bundled Node.js engine)",
   "author": "Neflibata (luo0629)",
   "license": "MIT",
-  "homepage": "https://github.com/luo0629/AgentHistorySkill#readme",
+  "homepage": "https://github.com/luo0629/agent-history-skills#readme",
   "bugs": {
-    "url": "https://github.com/luo0629/AgentHistorySkill/issues"
+    "url": "https://github.com/luo0629/agent-history-skills/issues"
   },
   "type": "module",
   "engines": {
@@ -37,7 +37,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/luo0629/AgentHistorySkill.git"
+    "url": "git+https://github.com/luo0629/agent-history-skills.git"
   },
   "scripts": {
     "build": "node scripts/build-bundle.mjs",

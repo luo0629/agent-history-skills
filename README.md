@@ -1,6 +1,6 @@
 <div align="center">
 
-# AgentHistorySkill
+# agent-history-skills
 
 **零常驻开销、零外部依赖的跨 AI Coding Agent 本地历史检索与无缝上下文交接 Skill**
 
@@ -13,7 +13,7 @@
 
 <br />
 
-<img src="./assets/demo.gif" alt="AgentHistorySkill Cross-Agent Handoff Demo" width="100%" />
+<img src="./assets/demo.gif" alt="agent-history-skills Cross-Agent Handoff Demo" width="100%" />
 
 </div>
 
@@ -25,7 +25,7 @@
 
 > **“接手我刚才在 Codex 里关于这个项目的工作继续开发”**
 
-相比常驻 MCP Server，**AgentHistorySkill** 把整套跨工具解析与检索引擎打包成了**单文件、零外部依赖的可执行脚本**（`skills/agent-history/scripts/agent-history.mjs`），配合符合 Agent Skills 规范的 `SKILL.md`：
+相比常驻 MCP Server，**agent-history-skills** 把整套跨工具解析与检索引擎打包成了**单文件、零外部依赖的可执行脚本**（`skills/agent-history/scripts/agent-history.mjs`），配合符合 Agent Skills 规范的 `SKILL.md`：
 
 - **平时零常驻上下文占用**：不需要在每次对话里常驻 6 个 MCP 工具 Schema，按需渐进式触发。
 - **开箱即用、零 `npm install`**：拉取 Skill 即可直接运行（仅需本机 Node.js `>= 22.5.0`，内置 `node:sqlite`）。
@@ -41,7 +41,7 @@
 ### 方式一：通过 `skills` CLI 一键安装（推荐，支持 Claude Code / Codex / Cursor / Antigravity / OpenCode 等）
 
 ```bash
-npx skills add luo0629/AgentHistorySkill
+npx skills add luo0629/agent-history-skills
 ```
 
 ### 方式二：手动复制到本地 Skill 目录
@@ -58,14 +58,14 @@ npx skills add luo0629/AgentHistorySkill
 在 Claude Code 内直接添加本仓库为 Marketplace 并安装：
 
 ```bash
-/plugin marketplace add luo0629/AgentHistorySkill
+/plugin marketplace add luo0629/agent-history-skills
 /plugin install agent-history@agent-history-marketplace
 ```
 
 或本地目录直接加载：
 
 ```bash
-claude --plugin-dir /path/to/AgentHistorySkill
+claude --plugin-dir /path/to/agent-history-skills
 ```
 
 ---
@@ -114,7 +114,7 @@ node skills/agent-history/scripts/agent-history.mjs read "codex:session-id" --of
 ## 目录结构
 
 ```text
-AgentHistorySkill/
+agent-history-skills/
 ├── skills/agent-history/          # 可直接分发的标准 Skill 目录
 │   ├── SKILL.md                   # 触发条件、核心交接 SOP 与命令指引
 │   ├── references/                # 渐进式加载的参考文档
@@ -142,7 +142,7 @@ npm test            # 运行单元测试与预构建单文件脚本的真实端�
 
 ## 相关项目
 
-- 如果你更偏好通过独立 MCP Server（带 `readOnlyHint` 声明、不依赖 Shell 工具）接入客户端，可另行了解独立项目 [AgentHistoryMCP](https://github.com/luo0629/AgentHistoryMCP)（两者数据目录完全隔离，互不依赖）。
+- 如果你更偏好通过独立 MCP Server（带 `readOnlyHint` 声明、不依赖 Shell 工具）接入客户端，可另行了解独立项目 [agent-history-mcp](https://github.com/luo0629/agent-history-mcp)（两者数据目录完全隔离，互不依赖）。
 
 ## License
 
