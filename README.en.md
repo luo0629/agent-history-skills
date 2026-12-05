@@ -101,3 +101,9 @@ npm test            # Run unit tests + end-to-end tests against the bundled scri
 ## License
 
 Released under the [MIT License](./LICENSE).
+
+---
+
+<p align="center">
+  Building and maintaining adapters for 15+ fast-moving AI coding tools takes real effort — if this skill saves you time, please consider giving it a ⭐ <strong>Star</strong>! It means a lot and keeps updates coming.
+</p>

@@ -143,3 +143,9 @@ npm test            # 运行单元测试与预构建单文件脚本的真实端�
 ## License
 
 本项目基于 [MIT License](./LICENSE) 开源。
+
+---
+
+<p align="center">
+  如果这个 Skill 帮你在多个 AI Coding Agent 之间顺畅接力、省下了反复复述上下文的时间，制作不易，欢迎顺手点个 ⭐ <strong>Star</strong> 支持一下～你的支持是持续适配更多工具与维护更新的最大动力！
+</p>
