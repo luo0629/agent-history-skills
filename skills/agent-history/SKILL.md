@@ -20,7 +20,7 @@ This skill bundles a single-file, zero-dependency executable script at `scripts/
 node "<SCRIPT>" <command> [arguments] [options]
 ```
 
-- **Storage & safety**: Original agent history files are strictly read-only. A lightweight catalog and pure-dialog FTS5 index is maintained automatically at `~/.agent-history/index.db` (shared transparently with `AgentHistoryMCP` if also installed).
+- **Storage & safety**: Original agent history files are strictly read-only. This skill is 100% standalone and automatically creates and maintains its own lightweight catalog and pure-dialog FTS5 index at `~/.agent-history-skill/index.db` on first query.
 
 ## Core Workflows
 
@@ -129,4 +129,4 @@ Consult these reference files when detailed schemas, adapter quirks, or custom c
 
 - **`references/cli-reference.md`** — Complete flag tables, JSON output schemas, exit codes, and Shell/PowerShell quoting examples.
 - **`references/supported-agents.md`** — All 15+ supported `agent_id` values, native storage locations, format notes (Cursor `state.vscdb`, Codex `.jsonl.zst`, Pi DAG branches, Windsurf encrypted `.pb`), and troubleshooting tips.
-- **`references/configuration.md`** — Optional `~/.agent-history/config.json` settings, environment variables (`AGENT_HISTORY_CONFIG`, `AGENT_HISTORY_DB`, `AGENT_HISTORY_LOG_LEVEL`), and privacy/exclusion rules.
+- **`references/configuration.md`** — Optional `~/.agent-history-skill/config.json` settings, environment variables (`AGENT_HISTORY_SKILL_CONFIG`, `AGENT_HISTORY_SKILL_DB`, `AGENT_HISTORY_SKILL_LOG_LEVEL`), and privacy/exclusion rules.

@@ -26,7 +26,7 @@
 - **平时零常驻上下文占用**：不需要在每次对话里常驻 6 个 MCP 工具 Schema，按需渐进式触发。
 - **开箱即用、零 `npm install`**：拉取 Skill 即可直接运行（仅需本机 Node.js `>= 22.5.0`，内置 `node:sqlite`）。
 - **内置交接 SOP**：`SKILL.md` 指导 Agent 自动识别自身 `agent_id` 排除当前工具、补读省略的中间轮次，并在动手改代码前先核对 `git status` 与当前磁盘文件状态。
-- **与 `AgentHistoryMCP` 无缝共享索引**：共用同一份 `~/.agent-history/index.db` 与 `~/.agent-history/config.json`，互不冲突。
+- **完全独立、数据隔离**：不依赖任何 MCP Server；首次查询自动在 `~/.agent-history-skill/` 下初始化独立索引与配置，与其他工具完全隔离、互不干扰。
 
 ---
 
@@ -82,7 +82,7 @@ node skills/agent-history/scripts/agent-history.mjs read "codex:session-id" --of
 ## 核心特性
 
 - **单文件自包含引擎**：通过 `esbuild` 将全部 15+ 适配器、SQLite FTS5 索引器、ZST 解压器与脱敏器打包为一个无外部依赖的 ESM 脚本，免安装、冷启动极快。
-- **零正文副本、不存 `tool_result`**：`~/.agent-history/index.db` 仅记录轻量项目标签卡片与纯对话 FTS5 倒排索引；交接与精读均直接从原始会话文件**现场直读**最新纯 `user`/`assistant` 对话。
+- **零正文副本、不存 `tool_result`**：`~/.agent-history-skill/index.db` 仅记录轻量项目标签卡片与纯对话 FTS5 倒排索引；交接与精读均直接从原始会话文件**现场直读**最新纯 `user`/`assistant` 对话。
 - **中英文 + 代码标识符混合检索**：基于 Node 原生 `Intl.Segmenter("zh-CN")` 分词 + 驼峰/下划线切分 + BM25 与时间衰减排序。
 - **隐私与安全优先**：100% 本地离线只读原始文件、自动脱敏常见 API Key/Token/私钥、严格跳过 `.env`/`auth.json` 与认证表，并用 `<historical_session_data>` 隔离不可信历史文本。
 
@@ -129,7 +129,7 @@ npm test            # 运行单元测试与预构建单文件脚本的真实端�
 
 ## 相关项目
 
-- 如果你需要以 MCP Server 形态（带 `readOnlyHint` 声明、不依赖 Shell 工具）接入客户端，请参考姐妹项目 [AgentHistoryMCP](https://github.com/luo0629/AgentHistoryMCP)。两者共享同一份本地索引与配置文件。
+- 如果你更偏好通过独立 MCP Server（带 `readOnlyHint` 声明、不依赖 Shell 工具）接入客户端，可另行了解独立项目 [AgentHistoryMCP](https://github.com/luo0629/AgentHistoryMCP)（两者数据目录完全隔离，互不依赖）。
 
 ## License
 

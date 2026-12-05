@@ -26,7 +26,7 @@ Instead of keeping 6 MCP tool schemas permanently loaded in every conversation, 
 - **Minimal always-on context**: Only the skill metadata stays in context until you actually ask for handoff or history search.
 - **Zero `npm install` for end users**: Install the skill and run immediately on any machine with Node.js `>= 22.5.0` (built-in `node:sqlite`).
 - **Built-in handoff SOP**: `SKILL.md` guides the agent to exclude its own `agent_id`, paginate missing middle turns when needed, and verify `git status`/disk state before editing code.
-- **Seamless index compatibility**: Shares `~/.agent-history/index.db` and `~/.agent-history/config.json` transparently with [AgentHistoryMCP](https://github.com/luo0629/AgentHistoryMCP).
+- **100% standalone & isolated**: Requires no MCP server; initializes and maintains its own isolated index and config under `~/.agent-history-skill/` automatically on first run.
 
 ---
 
@@ -60,7 +60,7 @@ claude --plugin-dir /path/to/AgentHistorySkill
 ## Key Features
 
 - **Single-file self-contained engine**: All 15+ adapters, B-Tree Cursor `state.vscdb` reader, ZST decompressor, FTS5 indexer, and secret redactor bundled via `esbuild` into one auditable ESM file.
-- **Zero body copies, zero `tool_result` noise**: `~/.agent-history/index.db` stores lightweight session catalog cards and pure-dialog FTS5 indexes; `handoff` and `read` stream fresh `user`/`assistant` turns live from original files.
+- **Zero body copies, zero `tool_result` noise**: `~/.agent-history-skill/index.db` stores lightweight session catalog cards and pure-dialog FTS5 indexes; `handoff` and `read` stream fresh `user`/`assistant` turns live from original files.
 - **Hybrid Chinese / English + Code Identifier Search**: Native `Intl.Segmenter("zh-CN")` segmentation + camelCase/snake_case splitting + SQLite FTS5 BM25 & recency ranking.
 - **Privacy & Security First**: 100% local offline read-only access, automatic secret/token redaction, credential file blacklists, and `<historical_session_data>` prompt-injection isolation.
 
@@ -87,7 +87,7 @@ npm test            # Run unit tests + end-to-end tests against the bundled scri
 
 ## Related Project
 
-- Prefer an MCP Server (with `readOnlyHint` annotations and no shell requirement)? See [AgentHistoryMCP](https://github.com/luo0629/AgentHistoryMCP).
+- Prefer a standalone MCP Server (with `readOnlyHint` annotations and no shell requirement)? See [AgentHistoryMCP](https://github.com/luo0629/AgentHistoryMCP) (fully independent with isolated storage).
 
 ## License
 

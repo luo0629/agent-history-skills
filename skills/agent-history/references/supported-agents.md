@@ -29,7 +29,7 @@
 
 | Tool | `agent_id` | Storage Archetype & Notes |
 | :--- | :--- | :--- |
-| **Universal Import** | `universal_import` | Drop exported `.md`, `.json`, `.jsonl`, or `.html` transcripts into `~/.agent-history/imports` (configurable) for unified search and handoff. |
+| **Universal Import** | `universal_import` | Drop exported `.md`, `.json`, `.jsonl`, or `.html` transcripts into `~/.agent-history-skill/imports` (configurable) for unified search and handoff. |
 
 ## Troubleshooting Common Adapter States
 
@@ -39,7 +39,7 @@ Run `node "<SCRIPT>" status --refresh` and inspect `adapter_status`:
 - `partial` — Some sessions readable, others skipped or partially parsed (inspect `diagnostics`).
 - `not_found` — Tool data root was not found on this machine.
 - `unsupported_version` — Tool format version is not supported by the current parser.
-- `encrypted_use_import` — Expected for Windsurf native `.pb` files; export sessions as Markdown into `~/.agent-history/imports` to include them.
+- `encrypted_use_import` — Expected for Windsurf native `.pb` files; export sessions as Markdown into `~/.agent-history-skill/imports` to include them.
 - `error` — Adapter encountered an error reading local data (inspect `diagnostics`).
 - `pendingFiles > 0` in sync summary — Large initial history hit the 6-second interactive budget; run `node "<SCRIPT>" sync --full` once to index remaining older files.
 - **Project path mismatch** — If `handoff "<path>"` returns zero sessions even though sessions exist, run `node "<SCRIPT>" projects --json` to verify the canonical root path (for example, symlinked folders, worktrees, or subdirectory paths).

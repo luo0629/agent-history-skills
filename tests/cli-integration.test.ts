@@ -217,8 +217,8 @@ describe("End-to-end Engine & Bundled Skill Script", () => {
 
     const env = {
       ...process.env,
-      AGENT_HISTORY_CONFIG: cfgPath,
-      AGENT_HISTORY_DB: dbPath
+      AGENT_HISTORY_SKILL_CONFIG: cfgPath,
+      AGENT_HISTORY_SKILL_DB: dbPath
     };
 
     const runCli = (args: string[]) =>

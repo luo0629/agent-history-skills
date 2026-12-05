@@ -26,8 +26,8 @@ export const ALL_AGENT_IDS = [
 
 export function getDefaultConfigPath(): string {
   return (
-    process.env.AGENT_HISTORY_CONFIG ??
-    path.join(os.homedir(), ".agent-history", "config.json")
+    process.env.AGENT_HISTORY_SKILL_CONFIG ??
+    path.join(os.homedir(), ".agent-history-skill", "config.json")
   );
 }
 
@@ -36,12 +36,12 @@ export function createDefaultConfig(): AppConfig {
   for (const id of ALL_AGENT_IDS) {
     agents[id] = {
       enabled: true,
-      dataDir: id === "universal_import" ? "~/.agent-history/imports" : ""
+      dataDir: id === "universal_import" ? "~/.agent-history-skill/imports" : ""
     };
   }
   return {
     general: {
-      databasePath: "~/.agent-history/index.db",
+      databasePath: "~/.agent-history-skill/index.db",
       autoDiscover: true,
       readOnlySources: true,
       syncDebounceSeconds: 3,
@@ -158,7 +158,7 @@ function validateConfig(input: unknown, defaults: AppConfig): AppConfig {
 
 function resolveConfigPaths(cfg: AppConfig): AppConfig {
   const dbPath =
-    process.env.AGENT_HISTORY_DB ?? expandHome(cfg.general.databasePath);
+    process.env.AGENT_HISTORY_SKILL_DB ?? expandHome(cfg.general.databasePath);
   const agents: AppConfig["agents"] = {};
   for (const [id, entry] of Object.entries(cfg.agents)) {
     agents[id] = {

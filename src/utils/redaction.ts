@@ -105,7 +105,7 @@ function escapeAttr(val: string): string {
 }
 
 /**
- * Detect tool calls belonging to AgentHistoryMCP itself to avoid recursive self-pollution.
+ * Detect tool calls belonging to AgentHistory itself to avoid recursive self-pollution.
  */
 const SELF_TOOL_NAMES = new Set([
   "get_handoff_context",

@@ -13,7 +13,7 @@ const LEVEL_PRIORITY: Record<LogLevel, number> = {
 
 class StderrLogger {
   private minLevel: LogLevel =
-    (process.env.AGENT_HISTORY_LOG_LEVEL as LogLevel | undefined) ?? "warn";
+    (process.env.AGENT_HISTORY_SKILL_LOG_LEVEL as LogLevel | undefined) ?? "warn";
   private logFilePath: string | null = null;
 
   configure(options: { level?: LogLevel; logToFile?: boolean; dataDir?: string }): void {
@@ -21,10 +21,10 @@ class StderrLogger {
       this.minLevel = options.level;
     }
     if (options.logToFile) {
-      const dir = options.dataDir ?? path.join(os.homedir(), ".agent-history");
+      const dir = options.dataDir ?? path.join(os.homedir(), ".agent-history-skill");
       try {
         fs.mkdirSync(dir, { recursive: true });
-        this.logFilePath = path.join(dir, "server.log");
+        this.logFilePath = path.join(dir, "skill.log");
       } catch {
         this.logFilePath = null;
       }

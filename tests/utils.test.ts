@@ -60,7 +60,7 @@ describe("redaction & self-pollution protection", () => {
     expect(stripBinaryPayloads(fakeImg)).toBe("[omitted base64 media]");
   });
 
-  it("detects AgentHistoryMCP self tool calls", () => {
+  it("detects self history tool calls to prevent recursion", () => {
     expect(isSelfMcpTool("get_handoff_context")).toBe(true);
     expect(isSelfMcpTool("mcp__agent-history__search_history")).toBe(true);
     expect(isSelfMcpTool("read_file")).toBe(false);

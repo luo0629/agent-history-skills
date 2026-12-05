@@ -429,7 +429,7 @@ Usage:
 
 Notes:
   - Requires Node.js >= 22.5.0 (built-in node:sqlite, zero native compile dependencies).
-  - Read-only against original agent files; shares lightweight index at ~/.agent-history/index.db.
+  - Read-only against original agent files; maintains its own lightweight index at ~/.agent-history-skill/index.db.
   - Transcript outputs (handoff, search, read) are wrapped in <historical_session_data> by default; pass --raw for unwrapped output.
 `
   );

@@ -212,13 +212,13 @@ var LEVEL_PRIORITY = {
   static {
     __name(this, "StderrLogger");
   }
-  minLevel = process.env.AGENT_HISTORY_LOG_LEVEL ?? "warn";
+  minLevel = process.env.AGENT_HISTORY_SKILL_LOG_LEVEL ?? "warn";
   logFilePath = null;
   configure(options) {
     if (options.level && options.level in LEVEL_PRIORITY && (this.minLevel = options.level), options.logToFile) {
-      let dir = options.dataDir ?? path2.join(os2.homedir(), ".agent-history");
+      let dir = options.dataDir ?? path2.join(os2.homedir(), ".agent-history-skill");
       try {
-        fs2.mkdirSync(dir, { recursive: !0 }), this.logFilePath = path2.join(dir, "server.log");
+        fs2.mkdirSync(dir, { recursive: !0 }), this.logFilePath = path2.join(dir, "skill.log");
       } catch {
         this.logFilePath = null;
       }
@@ -280,7 +280,7 @@ var ALL_AGENT_IDS = [
   "universal_import"
 ];
 function getDefaultConfigPath() {
-  return process.env.AGENT_HISTORY_CONFIG ?? path3.join(os3.homedir(), ".agent-history", "config.json");
+  return process.env.AGENT_HISTORY_SKILL_CONFIG ?? path3.join(os3.homedir(), ".agent-history-skill", "config.json");
 }
 __name(getDefaultConfigPath, "getDefaultConfigPath");
 function createDefaultConfig() {
@@ -288,11 +288,11 @@ function createDefaultConfig() {
   for (let id of ALL_AGENT_IDS)
     agents[id] = {
       enabled: !0,
-      dataDir: id === "universal_import" ? "~/.agent-history/imports" : ""
+      dataDir: id === "universal_import" ? "~/.agent-history-skill/imports" : ""
     };
   return {
     general: {
-      databasePath: "~/.agent-history/index.db",
+      databasePath: "~/.agent-history-skill/index.db",
       autoDiscover: !0,
       readOnlySources: !0,
       syncDebounceSeconds: 3,
@@ -376,7 +376,7 @@ function validateConfig(input, defaults) {
 }
 __name(validateConfig, "validateConfig");
 function resolveConfigPaths(cfg) {
-  let dbPath = process.env.AGENT_HISTORY_DB ?? expandHome(cfg.general.databasePath), agents = {};
+  let dbPath = process.env.AGENT_HISTORY_SKILL_DB ?? expandHome(cfg.general.databasePath), agents = {};
   for (let [id, entry] of Object.entries(cfg.agents))
     agents[id] = {
       enabled: entry.enabled,
@@ -4438,7 +4438,7 @@ var UniversalImportAdapter = class extends MarkdownChatBase {
   displayName = "Universal Import";
   maturity = "stable";
   getDataRoots() {
-    return this.customDataDir ? [this.customDataDir] : [path20.join(os13.homedir(), ".agent-history", "imports")];
+    return this.customDataDir ? [this.customDataDir] : [path20.join(os13.homedir(), ".agent-history-skill", "imports")];
   }
   async discoverSessions(_context) {
     let descriptors = [];
@@ -4620,7 +4620,7 @@ var WindsurfAdapter = class extends MarkdownChatBase {
     return path21.join(os14.homedir(), ".codeium", "windsurf", "cascade");
   }
   getImportDir() {
-    return this.customDataDir ? this.customDataDir : path21.join(os14.homedir(), ".agent-history", "imports", "windsurf");
+    return this.customDataDir ? this.customDataDir : path21.join(os14.homedir(), ".agent-history-skill", "imports", "windsurf");
   }
   getDataRoots() {
     return [this.getImportDir(), this.getCascadeDir()];
@@ -5696,7 +5696,7 @@ Usage:
 
 Notes:
   - Requires Node.js >= 22.5.0 (built-in node:sqlite, zero native compile dependencies).
-  - Read-only against original agent files; shares lightweight index at ~/.agent-history/index.db.
+  - Read-only against original agent files; maintains its own lightweight index at ~/.agent-history-skill/index.db.
   - Transcript outputs (handoff, search, read) are wrapped in <historical_session_data> by default; pass --raw for unwrapped output.
 `
   );

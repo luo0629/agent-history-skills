@@ -23,7 +23,7 @@ import { parseMarkdownConversation } from "./universal-import.js";
  * Windsurf Cascade adapter.
  * Local ~/.codeium/windsurf/cascade/*.pb files are AES-256-GCM encrypted Protobuf trajectories
  * and cannot be decrypted offline. This adapter honestly detects those files, explains the limitation,
- * and seamlessly ingests exported Windsurf Markdown/JSON transcripts placed in ~/.agent-history/imports/windsurf/.
+ * and seamlessly ingests exported Windsurf Markdown/JSON transcripts placed in ~/.agent-history-skill/imports/windsurf/.
  */
 export class WindsurfAdapter extends MarkdownChatBase {
   readonly agentId = "windsurf";
@@ -36,7 +36,7 @@ export class WindsurfAdapter extends MarkdownChatBase {
 
   private getImportDir(): string {
     if (this.customDataDir) return this.customDataDir;
-    return path.join(os.homedir(), ".agent-history", "imports", "windsurf");
+    return path.join(os.homedir(), ".agent-history-skill", "imports", "windsurf");
   }
 
   getDataRoots(): string[] {

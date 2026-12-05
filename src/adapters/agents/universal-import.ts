@@ -25,7 +25,7 @@ export class UniversalImportAdapter extends MarkdownChatBase {
 
   getDataRoots(): string[] {
     if (this.customDataDir) return [this.customDataDir];
-    return [path.join(os.homedir(), ".agent-history", "imports")];
+    return [path.join(os.homedir(), ".agent-history-skill", "imports")];
   }
 
   async discoverSessions(_context?: AdapterContext): Promise<SessionDescriptor[]> {
