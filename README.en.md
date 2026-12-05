@@ -49,7 +49,16 @@ Copy `skills/agent-history` into your agent's skills directory:
 - **Codex CLI**: `~/.codex/skills/agent-history`
 - **Antigravity**: `~/.gemini/antigravity/skills/agent-history`
 
-### Option 3: Load as a Claude Code Plugin
+### Option 3: Install via Claude Code Plugin Marketplace
+
+Add this repository as a marketplace inside Claude Code and install the plugin:
+
+```bash
+/plugin marketplace add luo0629/AgentHistorySkill
+/plugin install agent-history@agent-history-marketplace
+```
+
+Or load from a local clone:
 
 ```bash
 claude --plugin-dir /path/to/AgentHistorySkill

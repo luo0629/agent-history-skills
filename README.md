@@ -49,7 +49,16 @@ npx skills add luo0629/AgentHistorySkill
 - **Codex CLI**：`~/.codex/skills/agent-history`
 - **Antigravity**：`~/.gemini/antigravity/skills/agent-history`
 
-### 方式三：作为 Claude Code Plugin 本地加载
+### 方式三：作为 Claude Code Plugin / Marketplace 安装
+
+在 Claude Code 内直接添加本仓库为 Marketplace 并安装：
+
+```bash
+/plugin marketplace add luo0629/AgentHistorySkill
+/plugin install agent-history@agent-history-marketplace
+```
+
+或本地目录直接加载：
 
 ```bash
 claude --plugin-dir /path/to/AgentHistorySkill
