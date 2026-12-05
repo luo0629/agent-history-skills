@@ -1,0 +1,22 @@
+{
+  "name": "agent-history",
+  "version": "0.1.0",
+  "description": "Cross-AI Coding Agent session search and seamless context handoff skill with a zero-dependency local Node.js engine.",
+  "author": {
+    "name": "Neflibata (luo0629)",
+    "url": "https://github.com/luo0629"
+  },
+  "homepage": "https://github.com/luo0629/AgentHistorySkill",
+  "repository": "https://github.com/luo0629/AgentHistorySkill",
+  "license": "MIT",
+  "keywords": [
+    "agent-history",
+    "handoff",
+    "cross-agent",
+    "claude-code",
+    "codex",
+    "cursor",
+    "gemini-cli",
+    "antigravity"
+  ]
+}

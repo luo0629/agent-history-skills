@@ -1,0 +1,61 @@
+{
+  "name": "agent-history-skill",
+  "version": "0.1.0",
+  "description": "Self-contained cross-AI Coding Agent session search and context handoff Skill (zero runtime dependencies, single-file bundled Node.js engine)",
+  "author": "Neflibata (luo0629)",
+  "license": "MIT",
+  "homepage": "https://github.com/luo0629/AgentHistorySkill#readme",
+  "bugs": {
+    "url": "https://github.com/luo0629/AgentHistorySkill/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "bin": {
+    "agent-history": "skills/agent-history/scripts/agent-history.mjs"
+  },
+  "files": [
+    "skills",
+    ".claude-plugin",
+    "README.md",
+    "README.en.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "agent-skill",
+    "skills",
+    "claude-code",
+    "codex",
+    "cursor",
+    "antigravity",
+    "gemini-cli",
+    "opencode",
+    "ai-coding-agent",
+    "session-history",
+    "context-handoff"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/luo0629/AgentHistorySkill.git"
+  },
+  "scripts": {
+    "build": "node scripts/build-bundle.mjs",
+    "dev": "tsx src/cli.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "verify": "npm run typecheck && npm run build && npm test",
+    "doctor": "node skills/agent-history/scripts/agent-history.mjs doctor"
+  },
+  "dependencies": {
+    "fzstd": "^0.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "esbuild": "^0.25.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.1.0"
+  }
+}
