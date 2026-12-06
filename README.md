@@ -144,6 +144,10 @@ npm test            # 运行单元测试与预构建单文件脚本的真实端�
 
 - 如果你更偏好通过独立 MCP Server（带 `readOnlyHint` 声明、不依赖 Shell 工具）接入客户端，可另行了解独立项目 [agent-history-mcp](https://github.com/luo0629/agent-history-mcp)（两者数据目录完全隔离，互不依赖）。
 
+## 社区与致谢
+
+本项目感谢 **[LINUX DO](https://linux.do/)** 社区的开源分享氛围与佬友们的反馈支持！
+
 ## License
 
 本项目基于 [MIT License](./LICENSE) 开源。

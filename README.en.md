@@ -102,6 +102,10 @@ npm test            # Run unit tests + end-to-end tests against the bundled scri
 
 - Prefer a standalone MCP Server (with `readOnlyHint` annotations and no shell requirement)? See [agent-history-mcp](https://github.com/luo0629/agent-history-mcp) (fully independent with isolated storage).
 
+## Community & Acknowledgments
+
+Special thanks to the **[LINUX DO](https://linux.do/)** community for its open-source spirit, feedback, and support.
+
 ## License
 
 Released under the [MIT License](./LICENSE).
