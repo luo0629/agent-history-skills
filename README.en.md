@@ -1,13 +1,20 @@
 <div align="center">
 
-# agent-history-skills
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/title-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/title-light.svg" />
+  <img src="./assets/title-light.svg" alt="agent-history-skills" width="580" />
+</picture>
 
 **Zero-overhead, zero-runtime-dependency Agent Skill for cross-AI Coding Agent session search and seamless context handoff**
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![Node.js](https://img.shields.io/badge/Node.js-%3E%3D22.5-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
-[![Zero Runtime Deps](https://img.shields.io/badge/Runtime%20Deps-Zero%20npm%20install-brightgreen)](#key-features)
-[![Agent Skills](https://img.shields.io/badge/Standard-Agent%20Skills-8A2BE2)](https://agentskills.io/)
+<p align="center">
+  <a href="https://github.com/luo0629/agent-history-skills/stargazers"><img src="https://img.shields.io/github/stars/luo0629/agent-history-skills?color=2563eb&logo=github&logoColor=white" alt="GitHub Stars" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" /></a>
+  <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/Node.js-%3E%3D22.5-339933?logo=node.js&logoColor=white" alt="Node.js" /></a>
+  <a href="#installation"><img src="https://img.shields.io/badge/Runtime%20Deps-Zero%20npm%20install-brightgreen" alt="Zero Runtime Deps" /></a>
+  <a href="https://agentskills.io/"><img src="https://img.shields.io/badge/Standard-Agent%20Skills-8A2BE2" alt="Agent Skills" /></a>
+</p>
 
 [简体中文](./README.md) · **English**
 
@@ -21,22 +28,22 @@
 
 ## Why an Agent Skill?
 
-When switching between **Codex CLI**, **Claude Code**, **Cursor**, **Antigravity**, **Gemini CLI**, **OpenCode**, **Pi**, and other AI Coding Agents on the same repository, you want to simply say:
+When switching between **Codex CLI**, **Claude Code**, **Cursor**, **Antigravity**, **Gemini CLI**, **OpenCode**, or **Pi** on the same repository, just say **"Pick up where I left off in Codex on this project"** to locate sessions in milliseconds, stream fresh pure dialog live from original files, and keep building seamlessly.
 
-> **"Pick up where I left off in Codex on this project."**
+Instead of keeping 6 MCP tool schemas loaded in every turn, **agent-history-skills** bundles all 15+ adapters, B-Tree Cursor reader, ZST decompressor, Chinese/English/code FTS5 search, and secret redactor into **one zero-dependency ESM script** (`skills/agent-history/scripts/agent-history.mjs`) paired with a progressive-disclosure `SKILL.md`:
 
-Instead of keeping 6 MCP tool schemas permanently loaded in every conversation, **agent-history-skills** bundles the entire local parsing and search engine into a **single zero-dependency script** (`skills/agent-history/scripts/agent-history.mjs`) paired with a lean, progressive-disclosure `SKILL.md`:
+- **Minimal always-on context**: Only skill metadata stays in context until you ask for handoff or history search.
+- **Zero `npm install` for end users**: Runs immediately on any machine with Node.js `>= 22.5.0` (built-in `node:sqlite`).
+- **Built-in handoff SOP**: Automatically excludes the active `agent_id`, paginates omitted turns on demand, and checks `git status` before editing code.
+- **Zero body copies & fully isolated**: `~/.agent-history-skill/index.db` stores only lightweight catalog cards and pure-dialog FTS5 indexes, completely isolated from other tools.
 
-- **Minimal always-on context**: Only the skill metadata stays in context until you actually ask for handoff or history search.
-- **Zero `npm install` for end users**: Install the skill and run immediately on any machine with Node.js `>= 22.5.0` (built-in `node:sqlite`).
-- **Built-in handoff SOP**: `SKILL.md` guides the agent to exclude its own `agent_id`, paginate missing middle turns when needed, and verify `git status`/disk state before editing code.
-- **100% standalone & isolated**: Requires no MCP server; initializes and maintains its own isolated index and config under `~/.agent-history-skill/` automatically on first run.
+> **Prefer a standalone MCP Server (with `readOnlyHint` annotations and no shell requirement)?** Check out **[agent-history-mcp](https://github.com/luo0629/agent-history-mcp)** (fully independent with isolated storage).
 
 ---
 
 ## Installation
 
-> **Prerequisite**: Node.js `>= 22.5.0` (uses built-in `node:sqlite`; zero native C++ build tools required).
+> **Prerequisite**: Node.js `>= 22.5.0` (built-in `node:sqlite` & native `Intl.Segmenter` — zero native C++ build tools required).
 
 ### Option 1: Install with `skills` CLI (Recommended)
 
@@ -44,63 +51,77 @@ Instead of keeping 6 MCP tool schemas permanently loaded in every conversation, 
 npx skills add luo0629/agent-history-skills
 ```
 
-### Option 2: Copy the Skill Folder Manually
-
-Copy `skills/agent-history` into your agent's skills directory:
-
-- **Shared agent skills**: `~/.agents/skills/agent-history`
-- **Claude Code**: `~/.claude/skills/agent-history` (or `.claude/skills/agent-history`)
-- **Codex CLI**: `~/.codex/skills/agent-history`
-- **Antigravity**: `~/.gemini/antigravity/skills/agent-history`
-
-### Option 3: Install via Claude Code Plugin Marketplace
-
-Add this repository as a marketplace inside Claude Code and install the plugin:
+### Option 2: Install via Claude Code Plugin Marketplace
 
 ```bash
 /plugin marketplace add luo0629/agent-history-skills
 /plugin install agent-history@agent-history-marketplace
 ```
 
-Or load from a local clone:
+### Option 3: Copy Manually or Load Locally
+
+Copy `skills/agent-history` into `~/.agents/skills/agent-history` (shared), `~/.claude/skills/agent-history` (Claude Code), `~/.codex/skills/agent-history` (Codex CLI), or `~/.gemini/antigravity/skills/agent-history` (Antigravity) — or load directly in Claude Code via `claude --plugin-dir /path/to/agent-history-skills`.
+
+---
+
+## Usage
+
+Once installed, trigger naturally in any AI Coding Agent:
+
+- **Cross-agent handoff**: *"Pick up where I left off in Codex on this project"*
+- **Full-text search**: *"Search my previous sessions across tools for VideoPipeline retry logic"*
+- **Session & branch reading**: *"List recent Claude Code and Pi sessions for this repo and read the latest one"*
+- **Adapter health check**: *"Check which local AI coding agents have readable history"*
+
+Or invoke the bundled script directly from your terminal (full subcommands in [cli-reference.md](./skills/agent-history/references/cli-reference.md)):
 
 ```bash
-claude --plugin-dir /path/to/agent-history-skills
+node skills/agent-history/scripts/agent-history.mjs doctor
+node skills/agent-history/scripts/agent-history.mjs handoff "/path/to/MyApp" --exclude claude
 ```
 
 ---
 
-## Key Features
+## Supported AI Coding Agents
 
-- **Single-file self-contained engine**: All 15+ adapters, B-Tree Cursor `state.vscdb` reader, ZST decompressor, FTS5 indexer, and secret redactor bundled via `esbuild` into one auditable ESM file.
-- **Zero body copies, zero `tool_result` noise**: `~/.agent-history-skill/index.db` stores lightweight session catalog cards and pure-dialog FTS5 indexes; `handoff` and `read` stream fresh `user`/`assistant` turns live from original files.
-- **Hybrid Chinese / English + Code Identifier Search**: Native `Intl.Segmenter("zh-CN")` segmentation + camelCase/snake_case splitting + SQLite FTS5 BM25 & recency ranking.
-- **Privacy & Security First**: 100% local offline read-only access, automatic secret/token redaction, credential file blacklists, and `<historical_session_data>` prompt-injection isolation.
+- **CLI Agents**: Codex CLI · Claude Code · Gemini CLI · Pi · OpenCode · Aider · GitHub Copilot CLI
+- **IDE & Desktop**: Cursor · Antigravity · VS Code Copilot Chat · Cline · Roo Code · Kiro IDE · Augment / Auggie · Windsurf Cascade
+- **Universal Fallback**: Universal Import (drop MD / JSON / JSONL / HTML exports into `~/.agent-history-skill/imports/`)
+
+> See exact `agent_id`s and parser details in [supported-agents.md](./skills/agent-history/references/supported-agents.md).
 
 ---
 
-## Supported AI Coding Agents (15+)
+## Privacy & Security
 
-- **CLI**: Codex CLI (`codex`), Claude Code (`claude`), Gemini CLI (`gemini`), Pi (`pi`), OpenCode (`opencode`), Aider (`aider`), GitHub Copilot CLI (`copilot_cli`)
-- **IDE & Desktop**: Cursor (`cursor`), Antigravity (`antigravity`), VS Code Copilot Chat (`vscode_copilot`), Cline (`cline`), Roo Code (`roo_code`), Kiro IDE (`kiro`), Augment (`augment`), Windsurf Cascade (`windsurf`)
-- **Fallback**: Universal Import (`universal_import` for MD / JSON / JSONL / HTML exports)
+Zero-config out of the box; customize directories or exclusions in [configuration.md](./skills/agent-history/references/configuration.md).
 
-See [supported-agents.md](./skills/agent-history/references/supported-agents.md) and [cli-reference.md](./skills/agent-history/references/cli-reference.md) for full details.
+- **Read-only sources**: Never modifies original agent files; `~/.agent-history-skill/index.db` is lightweight and rebuildable anytime.
+- **Secret redaction**: Automatically masks API keys, GitHub/Bearer tokens, database passwords, and private key blocks.
+- **Credential blacklist**: Strictly skips `.env`, `auth.json`, `oauth_creds.json`, and auth database tables.
+- **Prompt injection isolation**: Wraps untrusted historical text in `<historical_session_data ...>` tags.
 
 ---
 
 ## Development & Verification
 
 ```bash
-npm install
-npm run typecheck   # Strict TypeScript check
-npm run build       # Build skills/agent-history/scripts/agent-history.mjs
-npm test            # Run unit tests + end-to-end tests against the bundled script
+npm install && npm run typecheck && npm run build && npm test
 ```
 
-## Related Project
+---
 
-- Prefer a standalone MCP Server (with `readOnlyHint` annotations and no shell requirement)? See [agent-history-mcp](https://github.com/luo0629/agent-history-mcp) (fully independent with isolated storage).
+## Star History
+
+<p align="center">
+  <a href="https://www.star-history.com/#luo0629/agent-history-skills&Date">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=luo0629/agent-history-skills&type=Date&theme=dark" />
+      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=luo0629/agent-history-skills&type=Date" />
+      <img src="https://api.star-history.com/svg?repos=luo0629/agent-history-skills&type=Date" alt="Star History Chart" width="100%" />
+    </picture>
+  </a>
+</p>
 
 ## Community & Acknowledgments
 
