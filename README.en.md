@@ -111,18 +111,6 @@ npm install && npm run typecheck && npm run build && npm test
 
 ---
 
-## Star History
-
-<p align="center">
-  <a href="https://www.star-history.com/#luo0629/agent-history-skills&Date">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=luo0629/agent-history-skills&type=Date&theme=dark" />
-      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=luo0629/agent-history-skills&type=Date" />
-      <img src="https://api.star-history.com/svg?repos=luo0629/agent-history-skills&type=Date" alt="Star History Chart" width="100%" />
-    </picture>
-  </a>
-</p>
-
 ## Community & Acknowledgments
 
 Special thanks to the **[LINUX DO](https://linux.do/)** community for its open-source spirit, feedback, and support.
