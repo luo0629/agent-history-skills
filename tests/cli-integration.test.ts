@@ -3,7 +3,7 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { createDefaultConfig } from "../src/config.js";
+import { ALL_AGENT_IDS, createDefaultConfig } from "../src/config.js";
 import { AgentHistoryRuntime } from "../src/runtime.js";
 import { CodexAdapter } from "../src/adapters/agents/codex.js";
 import { ClaudeAdapter } from "../src/adapters/agents/claude.js";
@@ -17,6 +17,10 @@ beforeEach(() => {
 afterEach(() => {
   fs.rmSync(tmpRoot, { recursive: true, force: true });
 });
+
+function disabledAgents() {
+  return Object.fromEntries(ALL_AGENT_IDS.map((id) => [id, { enabled: false }]));
+}
 
 function writeSampleFixtures(root: string) {
   const codexDir = path.join(root, "codex");
@@ -172,6 +176,46 @@ describe("End-to-end Engine & Bundled Skill Script", () => {
     }
   });
 
+  it("hands off Qoder CN IDE and searches DSH using only a standalone copy of the bundle", () => {
+    const script = path.join(tmpRoot, "agent-history.mjs");
+    fs.copyFileSync(path.resolve("skills/agent-history/scripts/agent-history.mjs"), script);
+    const configPath = path.join(tmpRoot, "config.json");
+    fs.writeFileSync(configPath, JSON.stringify({
+      agents: { ...disabledAgents(), qoder: { enabled: true }, deepseek_harness: { enabled: true } }
+    }));
+    const env = {
+      ...process.env,
+      AGENT_HISTORY_SKILL_CONFIG: configPath,
+      AGENT_HISTORY_SKILL_DB: path.join(tmpRoot, "skill.db"),
+      QODER_CONFIG_DIR: path.join(tmpRoot, "global"),
+      QODERCN_CONFIG_DIR: path.join(tmpRoot, "cn"),
+      DSH_HOME: path.join(tmpRoot, "dsh")
+    };
+    const run = (...args: string[]) => execFileSync(process.execPath, [script, ...args], {
+      cwd: tmpRoot, env, encoding: "utf8"
+    });
+    const ide = path.join(env.QODERCN_CONFIG_DIR, "projects", "demo", "transcript");
+    const dsh = path.join(env.DSH_HOME, "sessions", "demo", "d1");
+    fs.mkdirSync(ide, { recursive: true });
+    fs.mkdirSync(dsh, { recursive: true });
+    fs.writeFileSync(path.join(ide, "q1.jsonl"), JSON.stringify({
+      type: "user", cwd: tmpRoot, message: { content: "ResumeQoder" }
+    }));
+    fs.writeFileSync(path.join(dsh, "session.v4.jsonl"), [
+      { type: "session", version: 4, id: "d1", cwd: tmpRoot },
+      { type: "user/message", data: { content: "FindHarness" } }
+    ].map((event) => JSON.stringify(event)).join("\n"));
+
+    expect(run("doctor", "--agent", "deepseek_harness")).toContain("deepseek_harness");
+    const pack = JSON.parse(run("handoff", tmpRoot, "--source-agents", "qoder", "--raw"));
+    expect(pack.included_agents).toEqual(["qoder"]);
+    expect(pack.sessions).toMatchObject([{ session_id: "qoder:cn:ide:q1", initial_request: "ResumeQoder" }]);
+    expect(JSON.parse(run("sync", "--full", "--agent", "qoder"))).toMatchObject({ updatedFiles: 1 });
+    expect(JSON.parse(run("status", "--agent", "deepseek_harness", "--json")).agents[0].indexed).toBe(true);
+    const hits = JSON.parse(run("search", "FindHarness", "--agents", "deepseek_harness", "--json", "--raw"));
+    expect(hits.results).toMatchObject([{ session_id: "deepseek_harness:d1" }]);
+  });
+
   it("executes the prebuilt self-contained skills/agent-history/scripts/agent-history.mjs across all subcommands", () => {
     const bundlePath = path.resolve(
       process.cwd(),
@@ -195,22 +239,9 @@ describe("End-to-end Engine & Bundled Skill Script", () => {
       JSON.stringify({
         general: { databasePath: dbPath, syncDebounceSeconds: 0 },
         agents: {
+          ...disabledAgents(),
           codex: { enabled: true, dataDir: codexDir },
-          claude: { enabled: true, dataDir: claudeDir },
-          gemini: { enabled: false, dataDir: "" },
-          pi: { enabled: false, dataDir: "" },
-          opencode: { enabled: false, dataDir: "" },
-          aider: { enabled: false, dataDir: "" },
-          copilot_cli: { enabled: false, dataDir: "" },
-          vscode_copilot: { enabled: false, dataDir: "" },
-          cursor: { enabled: false, dataDir: "" },
-          antigravity: { enabled: false, dataDir: "" },
-          cline: { enabled: false, dataDir: "" },
-          roo_code: { enabled: false, dataDir: "" },
-          kiro: { enabled: false, dataDir: "" },
-          augment: { enabled: false, dataDir: "" },
-          windsurf: { enabled: false, dataDir: "" },
-          universal_import: { enabled: false, dataDir: "" }
+          claude: { enabled: true, dataDir: claudeDir }
         }
       })
     );
@@ -229,7 +260,11 @@ describe("End-to-end Engine & Bundled Skill Script", () => {
 
     // 1. version
     const versionOut = runCli(["--version"]).trim();
-    expect(versionOut).toMatch(/^agent-history v\d+\.\d+\.\d+/);
+    const { version } = JSON.parse(fs.readFileSync("package.json", "utf8"));
+    expect(versionOut).toBe(`agent-history v${version}`);
+    expect(fs.readFileSync("skills/agent-history/SKILL.md", "utf8").split(/\r?\n/)).toContain(`version: ${version}`);
+    expect(JSON.parse(fs.readFileSync(".claude-plugin/plugin.json", "utf8")).version).toBe(version);
+    expect(JSON.parse(fs.readFileSync(".claude-plugin/marketplace.json", "utf8")).plugins[0].version).toBe(version);
 
     // 2. status --refresh --json
     const statusJson = JSON.parse(runCli(["status", "--refresh", "--json"])) as {

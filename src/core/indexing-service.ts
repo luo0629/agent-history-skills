@@ -94,7 +94,7 @@ export class IndexingService {
     }
 
     try {
-      if (options.fullRebuild) {
+      if (options.fullRebuild && !options.agentFilter) {
         this.indexDb.resetAll();
       }
 
@@ -115,7 +115,7 @@ export class IndexingService {
       const knownRootsInitial = this.repo.getAllKnownProjectRoots();
 
       for (const adapter of primaryAdapters) {
-        const res = await this.collectPendingForAdapter(adapter, knownRootsInitial);
+        const res = await this.collectPendingForAdapter(adapter, knownRootsInitial, options.fullRebuild);
         scannedFiles += res.scanned;
         deletedFiles += res.deleted;
         errorFiles += res.errors;
@@ -158,7 +158,7 @@ export class IndexingService {
       let aiderPendingCount = 0;
       if (aiderAdapter) {
         const knownRootsAfter = this.repo.getAllKnownProjectRoots();
-        const aiderRes = await this.collectPendingForAdapter(aiderAdapter, knownRootsAfter);
+        const aiderRes = await this.collectPendingForAdapter(aiderAdapter, knownRootsAfter, options.fullRebuild);
         scannedFiles += aiderRes.scanned;
         deletedFiles += aiderRes.deleted;
         errorFiles += aiderRes.errors;
@@ -178,7 +178,10 @@ export class IndexingService {
       }
 
       const pendingFiles = Math.max(0, orderedTasks.length - processedCount) + aiderPendingCount;
-      this.indexDb.setMeta("last_sync_epoch_ms", String(Date.now()));
+      // Checking one agent must not debounce the first query for another agent.
+      if (!options.agentFilter) {
+        this.indexDb.setMeta("last_sync_epoch_ms", String(Date.now()));
+      }
 
       return {
         skipped: false,
@@ -196,7 +199,8 @@ export class IndexingService {
 
   private async collectPendingForAdapter(
     adapter: BaseAdapter,
-    knownProjectRoots: string[]
+    knownProjectRoots: string[],
+    reparse = false
   ): Promise<{ scanned: number; deleted: number; errors: number; pending: PendingTask[] }> {
     let scanned = 0;
     let deleted = 0;
@@ -228,7 +232,7 @@ export class IndexingService {
         prev.file_size === desc.file_size &&
         Math.abs(prev.mtime_ms - desc.mtime_ms) < 1;
 
-      if (!unchanged) {
+      if (reparse || !unchanged) {
         pending.push({ adapter, desc, sourceKey });
       }
     }

@@ -1,6 +1,6 @@
 {
   "name": "agent-history-skills",
-  "version": "0.1.0",
+  "version": "0.1.3",
   "description": "Self-contained cross-AI Coding Agent session search and context handoff Skill (zero runtime dependencies, single-file bundled Node.js engine)",
   "author": "Neflibata (luo0629)",
   "license": "MIT",
@@ -27,6 +27,8 @@
     "skills",
     "claude-code",
     "codex",
+    "qoder",
+    "deepseek-harness",
     "cursor",
     "antigravity",
     "gemini-cli",

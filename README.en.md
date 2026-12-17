@@ -30,7 +30,7 @@
 
 When switching between **Codex CLI**, **Claude Code**, **Cursor**, **Antigravity**, **Gemini CLI**, **OpenCode**, or **Pi** on the same repository, just say **"Pick up where I left off in Codex on this project"** to locate sessions in milliseconds, stream fresh pure dialog live from original files, and keep building seamlessly.
 
-Instead of keeping 6 MCP tool schemas loaded in every turn, **agent-history-skills** bundles all 15+ adapters, B-Tree Cursor reader, ZST decompressor, Chinese/English/code FTS5 search, and secret redactor into **one zero-dependency ESM script** (`skills/agent-history/scripts/agent-history.mjs`) paired with a progressive-disclosure `SKILL.md`:
+Instead of keeping 6 MCP tool schemas loaded in every turn, **agent-history-skills** bundles all 17+ adapters, B-Tree Cursor reader, ZST decompressor, Chinese/English/code FTS5 search, and secret redactor into **one zero-dependency ESM script** (`skills/agent-history/scripts/agent-history.mjs`) paired with a progressive-disclosure `SKILL.md`:
 
 - **Minimal always-on context**: Only skill metadata stays in context until you ask for handoff or history search.
 - **Zero `npm install` for end users**: Runs immediately on any machine with Node.js `>= 22.5.0` (built-in `node:sqlite`).
@@ -69,6 +69,7 @@ Copy `skills/agent-history` into `~/.agents/skills/agent-history` (shared), `~/.
 Once installed, trigger naturally in any AI Coding Agent:
 
 - **Cross-agent handoff**: *"Pick up where I left off in Codex on this project"*
+- **Specific source**: *"Continue my Qoder login page work"* or *"Find our cache invalidation discussion in DeepSeek Harness"*
 - **Full-text search**: *"Search my previous sessions across tools for VideoPipeline retry logic"*
 - **Session & branch reading**: *"List recent Claude Code and Pi sessions for this repo and read the latest one"*
 - **Adapter health check**: *"Check which local AI coding agents have readable history"*
@@ -77,13 +78,16 @@ Or invoke the bundled script directly from your terminal (full subcommands in [c
 
 ```bash
 node skills/agent-history/scripts/agent-history.mjs doctor
-node skills/agent-history/scripts/agent-history.mjs handoff "/path/to/MyApp" --exclude claude
+node skills/agent-history/scripts/agent-history.mjs handoff "/path/to/MyApp" --source-agents qoder --exclude claude
+node skills/agent-history/scripts/agent-history.mjs search "cache invalidation" --agents deepseek_harness --json
 ```
 
 ---
 
 ## Supported AI Coding Agents
 
+- **Qoder** (`qoder`): Global and China IDE and CLI histories, with distinct session IDs per edition and client. CLI handoff follows the active branch.
+- **DeepSeek Harness** (`deepseek_harness`): CLI and Desktop v3/v4 JSONL and multi-frame `.zstd` logs. SQLite storage is detected but not read.
 - **CLI Agents**: Codex CLI · Claude Code · Gemini CLI · Pi · OpenCode · Aider · GitHub Copilot CLI
 - **IDE & Desktop**: Cursor · Antigravity · VS Code Copilot Chat · Cline · Roo Code · Kiro IDE · Augment / Auggie · Windsurf Cascade
 - **Universal Fallback**: Universal Import (drop MD / JSON / JSONL / HTML exports into `~/.agent-history-skill/imports/`)
@@ -122,5 +126,5 @@ Released under the [MIT License](./LICENSE).
 ---
 
 <p align="center">
-  Building and maintaining adapters for 15+ fast-moving AI coding tools takes real effort — if this skill saves you time, please consider giving it a ⭐ <strong>Star</strong>! It means a lot and keeps updates coming.
+  Building and maintaining adapters for 17+ fast-moving AI coding tools takes real effort — if this skill saves you time, please consider giving it a ⭐ <strong>Star</strong>! It means a lot and keeps updates coming.
 </p>

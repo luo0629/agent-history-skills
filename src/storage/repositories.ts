@@ -125,6 +125,14 @@ export class HistoryRepository {
     const extraJson = JSON.stringify(descriptorExtra ?? {});
 
     this.indexDb.withTransaction(() => {
+      // A torn frame or temporary read error must not erase a previously good
+      // catalog/FTS entry. The error status makes the next sync retry this file.
+      if (fileRecord.status === "error") {
+        const marked = this.db.prepare(
+          `UPDATE indexed_files SET status = 'error', error_message = ?, indexed_at = ? WHERE source_key = ?`
+        ).run(fileRecord.error_message, fileRecord.indexed_at, fileRecord.source_key);
+        if (marked.changes) return;
+      }
       const oldSessions = this.db
         .prepare("SELECT id FROM sessions WHERE source_key = ?")
         .all(fileRecord.source_key) as Array<{ id: string }>;

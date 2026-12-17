@@ -1,19 +1,37 @@
 import fs from "node:fs";
 import zlib from "node:zlib";
-import { decompress as decompressZstd } from "fzstd";
+import { Decompress, decompress as decompressZstd } from "fzstd";
 import { BaseAdapter } from "../base.js";
 
 export interface JsonlReadResult {
   records: Array<{ lineNumber: number; data: Record<string, unknown> }>;
   warnings: string[];
+  failed?: boolean;
 }
 
 /**
  * Archetype 1: Streaming/compressed JSONL event-log sessions.
- * Transparently handles .jsonl, .jsonl.zst (fzstd), and .jsonl.gz (node:zlib),
+ * Transparently handles .jsonl, .jsonl.zst / .jsonl.zstd (fzstd), and .jsonl.gz (node:zlib),
  * while tolerating corrupted or half-written trailing lines.
  */
 const MAX_SINGLE_JSONL_BYTES = 25 * 1024 * 1024; // 25 MB safety cap for single uncompressed/compressed session file
+
+// DSH appends independent frames. Some native zstd readers stop after the first.
+function readZstdFrames(input: Buffer): string {
+  const chunks: Uint8Array[] = [];
+  let bytes = 0;
+  const decoder = new Decompress((chunk) => {
+    bytes += chunk.byteLength;
+    if (bytes > 64 * 1024 * 1024) throw new Error("Zstandard output exceeds 64 MiB");
+    if (chunk.length) chunks.push(chunk);
+  });
+  // Bound the number of consecutive frames processed recursively by fzstd.
+  const step = 16 * 1024;
+  for (let i = 0; i < input.length; i += step) {
+    decoder.push(input.subarray(i, i + step), i + step >= input.length);
+  }
+  return Buffer.concat(chunks, bytes).toString("utf8");
+}
 
 export abstract class JsonlStreamBase extends BaseAdapter {
   protected readJsonlFile(filePath: string): JsonlReadResult {
@@ -24,22 +42,23 @@ export abstract class JsonlStreamBase extends BaseAdapter {
     try {
       const stat = fs.statSync(filePath);
       const lower = filePath.toLowerCase();
-      if (lower.endsWith(".zst")) {
+      if (lower.endsWith(".zst") || lower.endsWith(".zstd")) {
         if (stat.size > 10 * 1024 * 1024) {
           warnings.push(
             `Skipped oversized compressed JSONL (${Math.round(stat.size / 1024 / 1024)}MB): ${filePath}`
           );
-          return { records, warnings };
+          return { records, warnings, failed: true };
         }
         const compressed = fs.readFileSync(filePath);
-        const decompressed = decompressZstd(new Uint8Array(compressed));
-        rawText = Buffer.from(decompressed).toString("utf8");
+        rawText = lower.endsWith(".zstd")
+          ? readZstdFrames(compressed)
+          : Buffer.from(decompressZstd(new Uint8Array(compressed))).toString("utf8");
       } else if (lower.endsWith(".gz")) {
         if (stat.size > 10 * 1024 * 1024) {
           warnings.push(
             `Skipped oversized gzipped JSONL (${Math.round(stat.size / 1024 / 1024)}MB): ${filePath}`
           );
-          return { records, warnings };
+          return { records, warnings, failed: true };
         }
         const compressed = fs.readFileSync(filePath);
         rawText = zlib.gunzipSync(compressed).toString("utf8");
@@ -67,7 +86,7 @@ export abstract class JsonlStreamBase extends BaseAdapter {
       warnings.push(
         `Failed to read JSONL file ${filePath}: ${err instanceof Error ? err.message : String(err)}`
       );
-      return { records, warnings };
+      return { records, warnings, failed: true };
     }
 
     const lines = rawText.split(/\r?\n/);

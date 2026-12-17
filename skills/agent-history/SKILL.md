@@ -1,12 +1,12 @@
 ---
 name: agent-history
-description: This skill should be used when the user asks to "pick up where I left off in Codex/Claude/Cursor/Gemini", "hand off work from another AI coding agent", "continue my previous session from another tool", "search my cross-agent chat history", "list past AI sessions for this project", "read a previous session transcript", or in Chinese says "接手刚才在 Codex/Cursor/Claude/Antigravity 里的工作", "继续之前在其他工具里的开发", "查一下之前聊过的历史记录", "搜索跨工具对话历史", or "看看这个项目以前讨论过什么". Provides a zero-dependency local engine for cross-agent session search, live dialog reading, and budgeted context handoff across 15+ AI Coding Agents.
-version: 0.1.0
+description: This skill should be used when the user asks to "pick up where I left off in Codex/Claude/Cursor/Gemini/Qoder/DeepSeek Harness", "hand off work from another AI coding agent", "continue my previous session from another tool", "search my cross-agent chat history", "list past AI sessions for this project", "read a previous session transcript", or in Chinese says "接手刚才在 Codex/Cursor/Claude/Antigravity/Qoder/DeepSeek Harness 里的工作", "继续之前在其他工具里的开发", "查一下之前聊过的历史记录", "搜索跨工具对话历史", or "看看这个项目以前讨论过什么". Provides a zero-dependency local engine for cross-agent session search, live dialog reading, and budgeted context handoff across 17+ AI Coding Agents.
+version: 0.1.3
 ---
 
 # Cross-Agent History & Context Handoff
 
-Retrieve local conversation history and seamlessly continue work across 15+ AI Coding Agents (Codex CLI, Claude Code, Cursor, Antigravity, Gemini CLI, Pi, OpenCode, Aider, VS Code Copilot, GitHub Copilot CLI, Cline, Roo Code, Kiro, Augment, Windsurf) using a self-contained, read-only local Node.js engine.
+Retrieve local conversation history and seamlessly continue work across 17+ AI Coding Agents (Codex CLI, Claude Code, Qoder, DeepSeek Harness, Cursor, Antigravity, Gemini CLI, Pi, OpenCode, Aider, VS Code Copilot, GitHub Copilot CLI, Cline, Roo Code, Kiro, Augment, Windsurf) using a self-contained, read-only local Node.js engine.
 
 ## Runtime Prerequisites & Script Invocation
 
@@ -31,6 +31,8 @@ Use this workflow when switching from another AI Coding Agent to continue work o
 1. **Identify the active agent ID** so the current conversation is excluded from handoff results:
    - Claude Code → `claude`
    - Codex CLI → `codex`
+   - Qoder (Global / 国内版, IDE or CLI) → `qoder`
+   - DeepSeek Harness (DSH CLI or Desktop) → `deepseek_harness`
    - Cursor → `cursor`
    - Antigravity → `antigravity`
    - Gemini CLI → `gemini`
@@ -46,6 +48,7 @@ node "<SCRIPT>" handoff "<project_path>" --exclude <current_agent_id>
 ```
 
    - Optional flags: `--source-agents <a,b>` (when the user names a specific tool such as `--source-agents codex`), `--max-sessions <1-10>` (default `3`), `--max-chars <1000-100000>` (default `20000`).
+   - Qoder editions and clients share one agent ID. When switching between them, do not combine `--source-agents qoder` with `--exclude qoder`. List `sessions --project "<project_path>" --agents qoder --json`, then `read` the intended earlier session using its full `id`.
 3. **Inspect gaps**: Check `omitted_middle_messages` on returned sessions. When key architectural decisions or intermediate constraints were omitted, read targeted turns directly from the original session file:
 
 ```bash
@@ -64,7 +67,7 @@ Use this workflow to recall past decisions, error investigations, Chinese/Englis
 node "<SCRIPT>" search "<keywords>" --project "<project_path>" --json
 
 # Search across all local projects and specific agents
-node "<SCRIPT>" search "<keywords>" --agents codex,claude --limit 20 --json
+node "<SCRIPT>" search "<keywords>" --agents qoder,deepseek_harness --limit 20 --json
 ```
 
 - Only pure `user`/`assistant` dialog turns are indexed (`tool_result` noise is excluded).
@@ -95,7 +98,7 @@ node "<SCRIPT>" read "<session_id>" --branch "<branch_id>"
 Use this workflow when expected sessions do not appear, an adapter reports zero files, or an initial scan hit its 6-second incremental time budget.
 
 ```bash
-# Inspect all 15+ adapters and run a quick incremental sync
+# Inspect all 17+ adapters and run a quick incremental sync
 node "<SCRIPT>" status --refresh
 
 # Check a single adapter in JSON format
@@ -128,5 +131,5 @@ node "<SCRIPT>" sync --full
 Consult these reference files when detailed schemas, adapter quirks, or custom configuration are needed:
 
 - **`references/cli-reference.md`** — Complete flag tables, JSON output schemas, exit codes, and Shell/PowerShell quoting examples.
-- **`references/supported-agents.md`** — All 15+ supported `agent_id` values, native storage locations, format notes (Cursor `state.vscdb`, Codex `.jsonl.zst`, Pi DAG branches, Windsurf encrypted `.pb`), and troubleshooting tips.
+- **`references/supported-agents.md`** — All 17+ supported `agent_id` values, native storage locations, format notes (Cursor `state.vscdb`, Codex `.jsonl.zst`, Pi DAG branches, Windsurf encrypted `.pb`), and troubleshooting tips.
 - **`references/configuration.md`** — Optional `~/.agent-history-skill/config.json` settings, environment variables (`AGENT_HISTORY_SKILL_CONFIG`, `AGENT_HISTORY_SKILL_DB`, `AGENT_HISTORY_SKILL_LOG_LEVEL`), and privacy/exclusion rules.

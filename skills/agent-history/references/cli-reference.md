@@ -168,11 +168,13 @@ node "<SCRIPT>" projects [--include-unknown] [--json]
 
 ## `status` and `doctor`
 
-Inspect adapter health across all 15+ agents (`installed`, `data_found`, `readable`, `supported`, `indexed`) and index statistics.
+Inspect adapter health across all 17+ agents (`installed`, `data_found`, `readable`, `supported`, `indexed`) and index statistics.
 
 ```bash
 node "<SCRIPT>" status [--agent <id>] [--refresh] [--full] [--json]
 node "<SCRIPT>" doctor [--agent <id>] [--full] [--json]
+node "<SCRIPT>" doctor --agent qoder --json
+node "<SCRIPT>" doctor --agent deepseek_harness --json
 ```
 
 - `status` reads cached index state unless `--refresh` or `--full` is passed.
@@ -188,7 +190,9 @@ Trigger an explicit incremental or full offline index sync with unlimited time b
 node "<SCRIPT>" sync [--full] [--agent <id>]
 ```
 
-Outputs a JSON sync report (`scannedFiles`, `updatedFiles`, `skippedFiles`, `removedFiles`, `pendingFiles`, `errorFiles`, `durationMs`).
+`sync --full --agent qoder` reparses just Qoder and keeps other agents’ index entries. Without `--agent`, `sync --full` rebuilds the entire index.
+
+Outputs a JSON sync report (`skipped`, `scannedFiles`, `updatedFiles`, `deletedFiles`, `pendingFiles`, `errorFiles`, `durationMs`).
 
 ---
 

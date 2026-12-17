@@ -1,5 +1,16 @@
 # Supported AI Coding Agents & Adapter Details
 
+## Shared IDE / desktop and CLI histories
+
+| Tool | `agent_id` | Storage and behavior |
+| :--- | :--- | :--- |
+| **Qoder** (Global and China) | `qoder` | Scans `~/.qoder/projects/` and `~/.qoder-cn/projects/`. Reads `<project>/transcript/<id>.jsonl` (IDE) and `<project>/<id>.jsonl` (CLI). Follows the active leaf for branched logs. Skips subagents, summaries and tool results. |
+| **DeepSeek Harness** (CLI and Desktop) | `deepseek_harness` | Reads `~/.dsh/sessions/<project>/<id>/session.vN.jsonl[.zstd]`, including multi-frame Zstandard logs. Only the highest generation per session is considered; v3 and v4 are supported. |
+
+Use the full `id` returned by `sessions` for `read` (e.g. `qoder:cn:ide:abc`), not just the native ID. This distinguishes Qoder sessions that share an ID across editions and clients. Qoder reads the current path, not arbitrary discarded branches.
+
+DSH SQLite storage and unknown log generations are reported by `doctor`, not decoded. If both SQLite and old log files exist, the indexed history may predate migration. See [configuration](./configuration.md) for custom roots.
+
 ## CLI Agents
 
 | Tool | `agent_id` | Storage Archetype & Notes |

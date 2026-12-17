@@ -69,18 +69,9 @@ export class HandoffService {
         break;
       }
 
-      const activeBranch =
-        typeof rec.session.branch_metadata?.active_branch_id === "string"
-          ? rec.session.branch_metadata.active_branch_id
-          : undefined;
-
-      // Read pure dialog live from the original file (no tool_result noise)
-      const live = await this.liveReader.readSessionMessages(rec, {
-        branchId: activeBranch,
-        includeToolCalls: false,
-        offset: 0,
-        limit: 400
-      });
+      // The catalog can lag behind a live branch switch. Budget from the real tail,
+      // not the last item on the first read_session page.
+      const live = await this.liveReader.readSessionMessages(rec, { forHandoff: true });
 
       const ses = live.session;
       const coreMsgs = live.messages;

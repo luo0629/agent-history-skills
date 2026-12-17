@@ -37,7 +37,7 @@ function writeFile(relPath: string, content: string | Buffer): string {
   return full;
 }
 
-describe("All 15 AI Coding Agent Adapters", () => {
+describe("AI Coding Agent Adapters", () => {
   it("CodexAdapter parses rollout JSONL, gzipped JSONL, tolerates broken trailing lines, and skips self MCP calls", async () => {
     const lines = [
       JSON.stringify({

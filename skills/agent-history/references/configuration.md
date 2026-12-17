@@ -9,6 +9,11 @@ The engine works out of the box with zero configuration and automatically initia
 | `AGENT_HISTORY_SKILL_CONFIG` | Path to a custom `config.json` file | `~/.agent-history-skill/config.json` |
 | `AGENT_HISTORY_SKILL_DB` | Path to the SQLite index database | `~/.agent-history-skill/index.db` |
 | `AGENT_HISTORY_SKILL_LOG_LEVEL` | Stderr log verbosity (`debug`, `info`, `warn`, `error`) | `warn` |
+| `QODER_CONFIG_DIR` | Qoder Global home; the adapter appends `projects/` | `~/.qoder` |
+| `QODERCN_CONFIG_DIR` | Qoder China home; the adapter appends `projects/` | `~/.qoder-cn` |
+| `DSH_HOME` | DeepSeek Harness home; the adapter appends `sessions/` | `~/.dsh` |
+
+A non-empty `agents.qoder.dataDir` points directly to a single `projects/` directory and replaces **both** Qoder roots. To read both editions from custom locations, use the two environment variables instead. `agents.deepseek_harness.dataDir` points directly to `sessions/` and overrides `DSH_HOME`.
 
 ## Example `~/.agent-history-skill/config.json`
 
@@ -27,6 +32,8 @@ An empty `dataDir` (`""`) means auto-discovery; it is never treated as the curre
   "agents": {
     "codex": { "enabled": true, "dataDir": "" },
     "claude": { "enabled": true, "dataDir": "" },
+    "qoder": { "enabled": true, "dataDir": "" },
+    "deepseek_harness": { "enabled": true, "dataDir": "" },
     "cursor": { "enabled": true, "dataDir": "" },
     "antigravity": { "enabled": true, "dataDir": "" },
     "universal_import": { "enabled": true, "dataDir": "~/.agent-history-skill/imports" }

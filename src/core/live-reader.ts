@@ -4,6 +4,8 @@ import type { AdapterRegistry } from "./registry.js";
 import type { StoredSessionRecord } from "../storage/repositories.js";
 
 export interface LiveReadOptions {
+  /** Select the freshly parsed active branch and let handoff apply its own text budget. */
+  forHandoff?: boolean;
   branchId?: string;
   includeToolCalls?: boolean;
   offset?: number;
@@ -59,8 +61,10 @@ export class LiveSessionReader {
     }
 
     const includeToolCalls = options.includeToolCalls ?? false;
+    const active = parsed.session.branch_metadata.active_branch_id;
+    const branch = options.forHandoff && typeof active === "string" ? active : options.branchId;
     const filtered = parsed.messages.filter((m) => {
-      if (options.branchId && m.branch_id && m.branch_id !== options.branchId) {
+      if (branch && m.branch_id && m.branch_id !== branch) {
         return false;
       }
       // Never return verbose tool_result noise
@@ -85,7 +89,7 @@ export class LiveSessionReader {
 
     return {
       session: freshSession,
-      messages: filtered.slice(offset, offset + limit),
+      messages: options.forHandoff ? filtered : filtered.slice(offset, offset + limit),
       total: filtered.length
     };
   }

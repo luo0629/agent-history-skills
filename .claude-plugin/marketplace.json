@@ -9,8 +9,8 @@
   "plugins": [
     {
       "name": "agent-history",
-      "description": "Zero-dependency local engine for cross-agent session search, live dialog reading, and budgeted context handoff across 15+ AI Coding Agents.",
-      "version": "0.1.0",
+      "description": "Zero-dependency local engine for cross-agent session search, live dialog reading, and budgeted context handoff across 17+ AI Coding Agents.",
+      "version": "0.1.3",
       "category": "productivity",
       "source": "./"
     }

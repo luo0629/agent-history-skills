@@ -8,6 +8,8 @@ import { logger } from "./utils/logger.js";
 export const ALL_AGENT_IDS = [
   "codex",
   "claude",
+  "qoder",
+  "deepseek_harness",
   "gemini",
   "pi",
   "opencode",

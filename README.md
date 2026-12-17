@@ -30,7 +30,7 @@
 
 当你在同一个项目上交替使用 **Codex CLI**、**Claude Code**、**Cursor**、**Antigravity**、**Gemini CLI**、**OpenCode** 或 **Pi** 时，切工具后只需一句 **“接手我刚才在 Codex 里关于这个项目的工作继续开发”**，即可毫秒级定位会话并现场直读最新纯对话，无缝续写。
 
-相比常驻 MCP Server，**agent-history-skills** 通过 `esbuild` 将全部 15+ 适配器、SQLite FTS5 中英文与代码混合检索引擎、ZST 解压器与脱敏器打包为**单文件零依赖脚本**（`skills/agent-history/scripts/agent-history.mjs`），配合标准 `SKILL.md`：
+相比常驻 MCP Server，**agent-history-skills** 通过 `esbuild` 将全部 17+ 适配器、SQLite FTS5 中英文与代码混合检索引擎、ZST 解压器与脱敏器打包为**单文件零依赖脚本**（`skills/agent-history/scripts/agent-history.mjs`），配合标准 `SKILL.md`：
 
 - **平时零常驻上下文占用**：不需要在每次对话常驻 6 个 MCP 工具 Schema，按需渐进式触发。
 - **开箱即用、零 `npm install`**：拉取即可运行，仅依赖本机 Node.js `>= 22.5.0` 内置 `node:sqlite`。
@@ -69,6 +69,7 @@ npx skills add luo0629/agent-history-skills
 安装后直接在任意 AI Coding Agent 中用自然语言触发：
 
 - **跨工具接手**：`接手我刚才在 Codex 里关于这个项目的工作继续开发` / `Pick up where I left off in Cursor on this repo`
+- **指定来源**：`接手我刚才在 Qoder 国内版里做的登录页` / `找一下 DeepSeek Harness 里关于缓存失效的讨论`
 - **全文检索历史**：`搜一下我之前在各个工具里关于 VideoPipeline 重试机制的讨论`
 - **按分支/会话精读**：`列出这个项目最近在 Claude Code 和 Pi 里的历史会话，帮我读一下最新一条`
 - **体检适配器状态**：`检查一下本机哪些 AI Coding Agent 的历史记录已经可读`
@@ -77,13 +78,16 @@ npx skills add luo0629/agent-history-skills
 
 ```bash
 node skills/agent-history/scripts/agent-history.mjs doctor
-node skills/agent-history/scripts/agent-history.mjs handoff "D:/Project/MyApp" --exclude claude
+node skills/agent-history/scripts/agent-history.mjs handoff "D:/Project/MyApp" --source-agents qoder --exclude claude
+node skills/agent-history/scripts/agent-history.mjs search "缓存失效" --agents deepseek_harness --json
 ```
 
 ---
 
 ## 支持的 AI Coding Agent
 
+- **Qoder**（`qoder`）：同时读取国际版与国内版的 IDE、CLI 本地会话。CLI 按当前分支交接，同名会话按版本和端区分。
+- **DeepSeek Harness**（`deepseek_harness`）：读取 CLI 与桌面端的 v3/v4 JSONL 和多帧 `.zstd` 日志；暂不读取 SQLite 后端。
 - **CLI 工具**：Codex CLI · Claude Code · Gemini CLI · Pi · OpenCode · Aider · GitHub Copilot CLI
 - **IDE 与桌面端**：Cursor · Antigravity · VS Code Copilot Chat · Cline · Roo Code · Kiro IDE · Augment / Auggie · Windsurf Cascade
 - **通用兜底**：Universal Import（支持将任意工具导出的 MD / JSON / JSONL / HTML 放入 `~/.agent-history-skill/imports/` 统一检索）

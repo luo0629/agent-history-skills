@@ -2,6 +2,8 @@ import type { AgentDetection, AppConfig } from "../models/types.js";
 import type { AdapterContext, BaseAdapter } from "../adapters/base.js";
 import { CodexAdapter } from "../adapters/agents/codex.js";
 import { ClaudeAdapter } from "../adapters/agents/claude.js";
+import { QoderAdapter } from "../adapters/agents/qoder.js";
+import { DeepSeekHarnessAdapter } from "../adapters/agents/deepseek-harness.js";
 import { GeminiAdapter } from "../adapters/agents/gemini.js";
 import { PiAdapter } from "../adapters/agents/pi.js";
 import { OpenCodeAdapter } from "../adapters/agents/opencode.js";
@@ -34,6 +36,8 @@ export class AdapterRegistry {
     return [
       new CodexAdapter(a.codex),
       new ClaudeAdapter(a.claude),
+      new QoderAdapter(a.qoder),
+      new DeepSeekHarnessAdapter(a.deepseek_harness),
       new GeminiAdapter(a.gemini),
       new PiAdapter(a.pi),
       new OpenCodeAdapter(a.opencode),
@@ -79,6 +83,7 @@ export class AdapterRegistry {
           det.indexed = stats.sessionCount > 0;
           det.last_indexed_at = stats.lastIndexedAt;
           if (stats.errorCount > 0) {
+            if (det.adapter_status === "healthy") det.adapter_status = "partial";
             det.diagnostics.push(
               `${stats.errorCount} file(s) had parse errors during the last sync.`
             );
